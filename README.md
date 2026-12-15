@@ -1,34 +1,31 @@
-# 基于Spring Boot+Vue3的电脑配件商城系统
+# 基于SpringBoot+Vue的电脑配件商城系统
 
-![Spring Boot](https://img.shields.io/badge/-Spring%20Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white) ![Vue3](https://img.shields.io/badge/-Vue3-grey?style=flat-square) ![MySQL](https://img.shields.io/badge/-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![电脑配件商城](https://img.shields.io/badge/-电脑配件商城-grey?style=flat-square) 
-
-## 项目介绍
+![Spring Boot](https://img.shields.io/badge/-Spring%20Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white) ![Vue3](https://img.shields.io/badge/-Vue3-grey?style=flat-square) ![MySQL](https://img.shields.io/badge/-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![MyBatis](https://img.shields.io/badge/-MyBatis-000000?style=flat-square&logo=mybatis&logoColor=white) 
 
 ## 项目介绍
 
-一套完整的电脑配件商城系统，涵盖用户端商城、商家管理后台、管理员控制台三大模块，支持多角色登录与权限隔离。
+本系统是一款面向装机爱好者、硬件商家与平台运营方的电脑配件商城平台，针对硬件型号繁杂导致新手搭配困难、配件兼容性核验门槛高以及多商家供销协同分散等痛点，集商城导购、DIY 自由装机、AI 智能配单、商家履约与平台监管于一体，构建“配件浏览—智能配单—下单结算—商家发货—评价反馈”的完整硬件电商闭环。
 
-## 功能模块
+系统采用 SpringBoot + Vue3 前后端分离架构，基于 MyBatis-Plus、JWT Bearer Token 与 TypeScript 构建，支持消费者、入驻商家与平台管理员三端权限隔离；内置硬件兼容性校验规则、AI 预算配单推荐、多商家订单分派及后台统计看板等能力，适合作为毕业设计、课程设计与智能电商系统实践参考。
 
-- **用户端商城**：商品浏览、分类筛选、搜索、商品详情、购物车、下单结算、订单管理、收货地址管理、商品评价
-- **DIY装机**：自由配置台，按分类选择CPU/显卡/主板/内存等配件，实时计算预算总价，支持兼容性提示
-- **AI智能装机**：基于阿里千问AI，根据预算和用途智能推荐整机配置方案
-- **商家后台**：商品上架与管理、订单处理（发货/拒绝）、店铺数据统计
-- **管理员后台**：仪表盘数据总览、分类管理、品牌管理、商家管理、订单管理、商品监管、用户管理
-- **个人中心**：个人资料编辑、头像上传、我的装机配置保存
+## 主要功能模块
+
+- **三端账号认证与权限隔离**：支持普通用户、入驻商家与系统管理员独立登录鉴权，基于 JWT Bearer Token 严格隔离三端接口权限
+- **商城首页与硬件检索**：前台支持按品牌、硬件分类及关键词多条件筛选电脑配件，在详情页展示参数规格与用户购买评价
+- **DIY 自由装机配置台**：支持按 CPU、主板、显卡、内存等核心部件逐项选配，实时计算整机预算总价并提供硬件兼容性校验提示
+- **AI 智能装机方案推荐**：集成阿里千问大模型接口，依据用户输入的预算区间与使用场景智能生成整机配置清单与搭配建议
+- **购物车与收货地址管理**：支持配件及装机清单加入购物车、数量增减与批量结算，并提供多条收货地址的新增、编辑与默认设置
+- **订单履约与商品评价**：用户可实时跟踪订单发货与收货状态，交易完成后支持对所购电脑配件发表星级评分与文字评价
+- **商家店铺商品与订单管理**：入驻商家可在专属工作台发布上架配件、调整库存价格，并对店铺订单执行发货或拒单等履约操作
+- **商家经营数据统计看板**：商家后台聚合展示店铺成交额、订单量与热销商品分布等指标，辅助商家优化备货与促销策略
+- **平台品牌分类与商家审核**：管理员统筹维护全平台硬件品牌、商品分类目录及入驻商家资质信息，保障商品库标准化
+- **平台全局监管与数据总览**：管理后台仪表盘呈现全站交易与用户规模数据，支持对全量商品、订单及用户账号进行巡检与管控
 
 ## 技术架构
 
-| 层级 | 技术 |
-|------|------|
-| 后端框架 | Spring Boot 2.6.13 |
-| 持久层 | MyBatis Plus 3.5.3 |
-| 数据库 | MySQL 8.0 |
-| 前端框架 | Vue 3.5 + TypeScript |
-| 构建工具 | Vite 8 |
-| HTTP库 | Axios |
-| 认证方式 | JWT |
-| AI能力 | 阿里千问 (Qwen) |
+- **后端**：Spring Boot 2.6.13 + MyBatis-Plus + JWT + Validation + FastJSON + Lombok
+- **前端**：Vue 3 + Vue Router + TypeScript + Vite + Axios
+- **数据库**：MySQL 8.0
 
 <!-- screenshots-start -->
 ## 系统截图
@@ -49,13 +46,15 @@
 
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/techmart/08-%E5%95%86%E5%93%81%E7%AE%A1%E7%90%86.png" alt="08-商品管理" width="600" />
 
-<img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/techmart/UML%E5%9B%BE%E5%88%97%E8%A1%A8.png" alt="UML图列表" width="600" />
-
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/techmart/%E8%AE%BA%E6%96%87%E5%9B%BE1.png" alt="论文图1" width="600" />
 
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/techmart/%E8%AE%BA%E6%96%87%E5%9B%BE2.png" alt="论文图2" width="600" />
 
+<img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/techmart/UML%E5%9B%BE%E5%88%97%E8%A1%A8.png" alt="UML图列表" width="600" />
+
 <!-- screenshots-end -->
+
+---
 
 ## 接毕业设计和论文
 
